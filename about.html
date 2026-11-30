@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About & Contact — Cultre Boat Studio</title>
+  <style>
+    :root {
+      --bg: #FBF9F5;
+      --bg-alt: #F2EDE4;
+      --ink: #141413;
+      --muted: #5C5B57;
+      --accent: #D95D39;
+      --border: rgba(20, 20, 19, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 40; background: rgba(251, 249, 245, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; max-width: 1200px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.16em; font-size: 14px; text-transform: uppercase; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    .nav-links { display: flex; gap: 32px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .btn-dark { background: var(--ink); color: var(--bg); padding: 13px 26px; border-radius: 999px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; transition: 0.25s; display: inline-block; border: none; cursor: pointer; }
+    .btn-dark:hover { background: var(--accent); color: #fff; }
+    .menu-toggle { display: none; background: none; border: none; font-size: 24px; cursor: pointer; }
+    .mobile-drawer { display: none; flex-direction: column; gap: 14px; padding: 20px 24px; background: var(--bg-alt); border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 600; }
+    .mobile-drawer.open { display: flex; }
+
+    /* Sections */
+    .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 16px; }
+    .about-hero { padding: 72px 0 64px; }
+    .about-hero h1 { font-size: clamp(40px, 5.8vw, 72px); line-height: 1.04; max-width: 900px; margin-bottom: 24px; }
+    .about-hero h1 em { color: var(--accent); font-style: italic; }
+    .about-hero p { font-size: 17px; color: var(--muted); max-width: 640px; }
+
+    .stats-band { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 64px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding-bottom: 56px; border-bottom: 1px solid var(--border); margin-bottom: 56px; }
+    .stat-num { font-size: 46px; font-weight: 700; line-height: 1; margin-bottom: 8px; }
+    .stat-label { font-size: 13px; color: var(--muted); }
+
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+    .process-card { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 28px; }
+    .process-card h3 { font-size: 24px; margin: 8px 0 10px; }
+    .process-card p { font-size: 14px; color: var(--muted); }
+
+    /* Contact */
+    .contact-grid { padding: 84px 0; display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+    .contact-meta { margin-top: 32px; display: flex; flex-direction: column; gap: 18px; font-size: 14px; }
+    .contact-meta span { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); }
+    .form-box { background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 36px; box-shadow: 0 16px 40px rgba(0,0,0,0.04); }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 8px; }
+    .field input, .field select, .field textarea { width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); font-family: inherit; font-size: 14px; color: var(--ink); outline: none; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .success-msg { display: none; text-align: center; padding: 36px 16px; }
+    .check-circle { width: 52px; height: 52px; border-radius: 50%; background: #1E6B52; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 16px; }
+
+    footer { border-top: 1px solid var(--border); padding: 36px 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); }
+    .footer-wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 860px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand"><span class="dot"></span> Cultre Boat</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#pillars">Capabilities</a>
+        <a href="index.html#work">Selected Work</a>
+        <a href="about.html" class="active">About & Contact</a>
+      </nav>
+      <a href="#contact" class="btn-dark nav-cta">Start a Project</a>
+      <button class="menu-toggle" id="menu-btn" aria-label="Menu">☰</button>
+    </div>
+    <div class="mobile-drawer" id="mobile-menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#pillars">Capabilities</a>
+      <a href="index.html#work">Selected Work</a>
+      <a href="about.html">About & Contact</a>
+    </div>
+  </header>
+
+  <section class="container about-hero">
+    <div class="eyebrow">About The Studio · New Delhi</div>
+    <h1 class="serif">Born in New Delhi. Built for brands shaping <em>modern culture.</em></h1>
+    <p>Founded in 2017, Cultre Boat bridges the gap between sharp visual design, authentic public relations, and high-impact digital storytelling. We partner closely with founders to turn bold ideas into iconic consumer brands.</p>
+  </section>
+
+  <section class="stats-band">
+    <div class="container">
+      <div class="stats-grid">
+        <div>
+          <div class="stat-num serif" style="color: var(--accent);">2017</div>
+          <div class="stat-label">Founded in New Delhi</div>
+        </div>
+        <div>
+          <div class="stat-num serif">50+</div>
+          <div class="stat-label">Brands &amp; Campaigns Launched</div>
+        </div>
+        <div>
+          <div class="stat-num serif">360°</div>
+          <div class="stat-label">Design, PR &amp; Social Sync</div>
+        </div>
+        <div>
+          <div class="stat-num serif" style="color: var(--accent);">100%</div>
+          <div class="stat-label">Founder-Led Execution</div>
+        </div>
+      </div>
+
+      <div class="eyebrow">How We Work</div>
+      <h2 class="serif" style="font-size: clamp(30px, 4vw, 46px);">Our Three-Step Process</h2>
+
+      <div class="process-grid">
+        <div class="process-card">
+          <div class="eyebrow" style="margin-bottom: 6px;">Step 01</div>
+          <h3 class="serif">Discover &amp; Position</h3>
+          <p>Deep-dive workshops into your audience, competitors, and cultural whitespace before designing a single pixel.</p>
+        </div>
+        <div class="process-card">
+          <div class="eyebrow" style="margin-bottom: 6px;">Step 02</div>
+          <h3 class="serif">Craft &amp; Build</h3>
+          <p>Designing cohesive brand systems, digital experiences, and campaign narratives that feel effortless.</p>
+        </div>
+        <div class="process-card">
+          <div class="eyebrow" style="margin-bottom: 6px;">Step 03</div>
+          <h3 class="serif">Amplify &amp; Scale</h3>
+          <p>Rolling out across press, creators, and social channels to drive sustained brand love and growth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+    <section id="contact" class="container contact-grid">
+    <div>
+      <div class="eyebrow">Let’s Talk</div>
+      <h2 class="serif" style="font-size: clamp(32px, 4.5vw, 52px); line-height: 1.08; margin-bottom: 18px;">Start a conversation with us.</h2>
+      <p style="color: var(--muted); font-size: 15px;">Have a new brand launch, website revamp, or PR campaign in mind? Fill out the brief and our team in Green Park will respond within 24 hours.</p>
+
+      <div class="contact-meta">
+        <div>
+          <span>Studio Location</span>
+          Green Park, New Delhi, India
+        </div>
+        <div>
+          <span>Direct Email</span>
+          hello@cultreboat.com
+        </div>
+      </div>
+    </div>
+
+    <div class="form-box">
+      <form id="contact-form">
+        <div class="field">
+          <label>Your Name *</label>
+          <input type="text" required placeholder="e.g. Rohan Sharma" />
+        </div>
+        <div class="field">
+          <label>Work Email *</label>
+          <input type="email" required placeholder="rohan@brand.com" />
+        </div>
+        <div class="field">
+          <label>Service Needed</label>
+          <select>
+            <option>Brand Design &amp; Website</option>
+            <option>Public Relations (PR)</option>
+            <option>Social Media &amp; Content</option>
+            <option>Full 360° Brand Launch</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Project Brief *</label>
+          <textarea rows="3" required placeholder="Tell us a bit about your brand and timeline..."></textarea>
+        </div>
+        <button type="submit" class="btn-dark" style="width: 100%; padding: 15px;">Send Inquiry</button>
+      </form>
+
+      <div class="success-msg" id="form-success">
+        <div class="check-circle">✓</div>
+        <h3 class="serif" style="font-size: 28px; margin-bottom: 8px;">Inquiry Received!</h3>
+        <p style="font-size: 14px; color: var(--muted);">Thank you for reaching out to Cultre Boat. Our team will review your brief and get back to you shortly.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div style="color: var(--ink); font-weight: 800;">Cultre Boat · Green Park, New Delhi</div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/cultreboat/" target="_blank">Instagram</a>
+        <a href="https://in.linkedin.com/company/cultre-boat" target="_blank">LinkedIn</a>
+        <a href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menu-btn').addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
